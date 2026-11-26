@@ -2,7 +2,7 @@
 
 
 import { BannerSindico } from "@/components/bannerSindico/BannerSindico";
-import { BtnEiSindico } from "@/components/btnEiSindico/BtnEiSindico";
+import { GavionsBlackFridayBanner } from "@/components/gavionsBlackFridayBanner/GavionsBlackFridayBanner";
 import { CardList } from "@/components/cardList/CardList";
 import { ChamaDelorian } from "@/components/chamaDelorian/ChamaDelorian";
 import { CuritibaRegiao } from "@/components/curitibaRegiao/CuritibaRegiao";
@@ -32,7 +32,7 @@ export default function Home() {
   return (
     <div>
       <Header />
-      <BtnEiSindico />
+      <GavionsBlackFridayBanner />
       <HeroSection />
       <ServicosDelorian />
       <BannerSindico setOpenIndex={setOpenIndex}/>

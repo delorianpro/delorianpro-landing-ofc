@@ -7,6 +7,7 @@
   margin: 0 auto;
   padding: 0rem 2rem;
   padding-bottom: 5rem;
+  padding-top: 5rem;
   gap: 1rem;
   overflow: hidden;
   display: grid;
@@ -252,6 +253,9 @@
     right: -2rem;
     height: 45%;
 }
+.heroContent{
+    padding-top: 3rem
+  }
 }
 @media(max-width: 680px){
   .heroColumnLeft{
@@ -287,7 +291,7 @@
     margin-left: 0;
   }
   .heroContent{
-    padding: 0 1rem 1rem 1rem;
+    padding: 2rem 1rem 1rem 1rem;
   }
   .heroColumnRight{
     padding: 1rem 1.5rem;
@@ -359,7 +363,7 @@
 }
 @media(max-width: 330px){
   .heroContent{
-    padding: 0 0.5rem;
+    padding: 1.5rem 0.5rem;
   }
   .heroColumnLeft{
     padding: 2rem 0.5rem;

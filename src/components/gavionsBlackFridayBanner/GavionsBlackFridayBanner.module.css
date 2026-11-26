@@ -1,0 +1,561 @@
+.banner {
+  --gavions-green: #3fbd00;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: #000b06 url('/assets/background-banner-bf-gavions-desktop.webp') center / cover no-repeat;
+  font-family: var(--font-roboto), sans-serif;
+}
+
+.promotion {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 5;
+  width: clamp(7.5rem, 10vw, 10rem);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.promotionRibbon,
+.promotionBadge {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+
+.promotionRibbon {
+  z-index: 2;
+  width: 260%;
+  left: -112%;
+  top: 1%;
+  /* Counter the asset's rising diagonal to cross the upper-right corner.
+     Both ends extend beyond the banner, which clips the original artwork. */
+  transform: rotate(41deg);
+  transform-origin: center;
+  filter: contrast(110%) saturate(90%);
+}
+
+.promotionBadge {
+  container-type: inline-size;
+  z-index: 1;
+  width: 80%;
+  left: 15px;
+  /* The cord starts behind the middle of the ribbon; both share one scale. */
+  top: 45%;
+}
+
+.badgeImage {
+  width: 100%;
+  height: auto;
+}
+
+.badgeCountdown {
+  position: absolute;
+  top: 70%;
+  left: 10%;
+  width: 80%;
+  height: 18.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqw;
+  color: #ead3a0;
+  font-family: var(--font-roboto), sans-serif;
+  line-height: 1;
+  text-align: center;
+  pointer-events: none;
+}
+
+.countdownHeading {
+  width: auto;
+  font-size: 7cqw;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.countdownDigits {
+  display: grid;
+  grid-template-columns: 3ch 0.4ch 2ch 0.4ch 2ch;
+  justify-content: center;
+  width: auto;
+  font-size: 15cqw;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.countdownLabels {
+  display: grid;
+  grid-template-columns: 3.4fr 2.4fr 2fr;
+  width: 66cqw;
+  font-size: 6cqw;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+@media(max-width: 1400px){
+.promotionRibbon {
+  width: 290%;
+  left: -140%;
+  top: 9%;
+  transform: rotate(41deg);
+}
+.promotionBadge {
+  container-type: inline-size;
+  z-index: 1;
+  width: 90%;
+  left: 2px;
+  top: 61%;
+}
+}
+@media(max-width: 1100px){
+.promotionRibbon {
+  width: 280%;
+  left: -120%;
+  top: 9%;
+  transform: rotate(41deg);
+}
+.promotionBadge {
+  container-type: inline-size;
+  z-index: 1;
+  width: 80%;
+  left: 2px;
+  top: 41%;
+}
+}
+@media (max-width: 900px) {
+  .promotion {
+    width: clamp(3rem, 9vw, 5rem);
+  }
+
+  .promotionRibbon {
+    width: 500%;
+    left: -300%;
+    top: 9%;
+    transform: rotate(41deg);
+  }
+.promotionBadge {
+    container-type: inline-size;
+    z-index: 1;
+    width: 130%;
+    left: -50px;
+    top: 80%;
+  }
+}
+
+.content {
+  position: relative;
+  /* overflow: clip; */
+  display: grid;
+  grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
+  gap: clamp(1.25rem, 2vw, 1.75rem) 0;
+  max-width: 1364px;
+  min-height: clamp(30rem, 40vw, 34rem);
+  align-content: center;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 4vw, 3.5rem) 2rem;
+}
+
+.brand,
+.title,
+.benefits,
+.actions {
+  grid-column: 1;
+  position: relative;
+  z-index: 4;
+  min-width: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  width: fit-content;
+}
+
+.mascot {
+  width: clamp(5rem, 9vw, 7.5rem);
+  height: auto;
+}
+
+.brandDivider {
+  width: 1px;
+  height: clamp(2.5rem, 5vw, 4rem);
+  flex-shrink: 0;
+  background: rgb(255 255 255 / 45%);
+}
+
+.wordmark {
+  width: clamp(11rem, 21vw, 16.875rem);
+  height: auto;
+}
+
+.title {
+  max-width: 38rem;
+  font-family: var(--font-poppins), sans-serif;
+  font-size: clamp(1.5rem, 2.5125vw, 2.15625rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.titleHighlight {
+  color: var(--gavions-green);
+}
+
+.benefits {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr;
+  align-items: stretch;
+}
+
+.benefit {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+  padding-inline: clamp(0.625rem, 1vw, 0.875rem);
+  color: #e4e9e5;
+  font-size: clamp(0.875rem, 1.15vw, 1rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.benefit:first-child {
+  padding-left: 0;
+}
+
+.benefit:last-child {
+  padding-right: 0;
+}
+
+.benefit + .benefit {
+  border-left: 1px solid rgb(255 255 255 / 16%);
+}
+
+.benefit .iconFrame {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.875rem;
+  width: 2.875rem;
+  height: 2.875rem;
+  border: 1px solid rgb(63 189 0 / 26%);
+  border-radius: 0.5625rem;
+  background: rgb(63 189 0 / 7%);
+  box-shadow: 0 0 12px rgb(63 189 0 / 5%);
+  color: var(--gavions-green);
+}
+
+.benefitIcon {
+  flex-shrink: 0;
+  width: 1.625rem;
+  height: 1.625rem;
+  fill: none;
+  stroke-width: 1.75;
+}
+
+/* Preserve the SVG geometry despite the site's universal width: 100% rule. */
+.benefitIcon rect {
+  width: 14px;
+}
+
+.benefit span {
+  width: auto;
+}
+
+.benefit small {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: #b9c4bc;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 auto;
+  gap: 0.5rem;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 3.125rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--gavions-green);
+  border-radius: 0.4375rem;
+  font-size: clamp(0.8125rem, 1vw, 0.875rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.button svg {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.primary {
+  color: #001b06;
+  background-color: var(--gavions-green);
+  box-shadow: 0 0 20px rgb(63 189 0 / 8%);
+}
+
+.secondary {
+  background-color: rgb(0 8 3 / 65%);
+}
+
+.secondary svg {
+  color: var(--gavions-green);
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (hover: hover) {
+  .primary:hover {
+    background-color: #50ce10;
+    box-shadow: 0 0 22px rgb(63 189 0 / 14%);
+  }
+
+  .secondary:hover {
+    background-color: #073c16;
+  }
+}
+
+.button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 5px;
+}
+
+.button:active {
+  transform: translateY(2px);
+}
+
+.visual {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / 5;
+  align-self: stretch;
+  min-width: 0;
+}
+
+/* The original square assets include transparent margins. Keep those ratios
+   intact and position the layers by their visible content. */
+.visual img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  /* aspect-ratio: 1; */
+  object-fit: contain;
+}
+
+.detection {
+  z-index: 1;
+  width: 65%;
+  top: -10%;
+  left: -20%;
+    /* 1. Define a profundidade (quanto menor o valor, mais dramático o efeito de "sair da tela") */
+  /* 2. Inclina nos eixos Y (horizontal), X (vertical) e Z (rotação leve) */
+  transform: perspective(1000px) rotateY(-25deg) rotateX(10deg) rotateZ(-2deg);
+  border: 1px solid var(--gavions-green);
+  border-radius: 1.5rem;
+
+}
+
+.camera {
+  z-index: 2;
+  width: 50%;
+  top: 20%;
+  left: 10%;
+    /* 1. Define a profundidade (quanto menor o valor, mais dramático o efeito de "sair da tela") */
+  /* 2. Inclina nos eixos Y (horizontal), X (vertical) e Z (rotação leve) */
+  transform: perspective(1000px) rotateY(-25deg) rotateX(10deg) rotateZ(-2deg);
+}
+
+.technician {
+  z-index: 3;
+  width: 128%;
+  right: -18%;
+  top: 12%;
+  filter: drop-shadow(-3px 0 8px rgba(32, 94, 0, 0.227));
+  overflow: visible;
+   filter: contrast(107%) saturate(175%);
+}
+
+@media (max-width: 900px) {
+  .banner {
+    background-image: url('/assets/background-banner-bf-gavions-mobile.webp');
+  }
+
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    min-height: 0;
+    padding: 2.5rem clamp(1rem, 4vw, 2rem) 2rem;
+    overflow: visible;
+  }
+
+  .brand {
+    justify-self: center;
+    gap: 0.8rem;
+  }
+
+  .mascot {
+    width: clamp(4.5rem, 15vw, 6rem);
+  }
+
+  .wordmark {
+    width: clamp(9rem, 34vw, 11.25rem);
+  }
+
+  .title {
+    max-width: 35rem;
+    justify-self: center;
+    font-size: clamp(1.25rem, 3.6vw, 1.59375rem);
+    text-align: center;
+  }
+
+  .visual {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: center;
+    width: min(100%, 32rem);
+    height: clamp(14rem, 54vw, 19rem);
+    
+    /* Fade the lower edge of the portraits into the background. */
+    mask-image: linear-gradient(#000 85%, transparent);
+
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .detection {
+
+    top: 5%;
+    width: 80%;
+    
+  
+  }
+  .technician, .camera, .detection {
+   mask-image: linear-gradient(
+    to bottom,
+    #000 85%,
+    transparent 100%
+  );
+}
+
+  .camera {
+    width: 50%;
+    top: 90px;
+    left: 36%;
+  }
+
+  .technician {
+    width: 90%;
+    height: auto;
+    right: -35%;
+    top: -28px;
+  
+    mask-image: linear-gradient(
+    to bottom,
+    #000 75%,
+    transparent 89%
+  );
+  }
+
+  .benefits {
+    grid-template-columns: 1fr 1fr 1.25fr;
+    max-width: 35rem;
+    justify-self: center;
+    align-items: stretch;
+  }
+
+  .benefit {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-inline: clamp(0.375rem, 1.8vw, 0.5rem);
+    font-size: clamp(0.8rem, 2.1vw, 0.9rem);
+    text-align: center;
+  }
+
+  .benefit small {
+    font-size: 0.875rem;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: center;
+    justify-self: center;
+    width: fit-content;
+    max-width: 100%;
+
+  }
+  .button {
+    width: 100%;
+    max-width: 20rem;
+  }
+  
+  .benefit .iconFrame {
+ 
+  background: rgb(0, 24, 1);
+  box-shadow: 0 0 12px rgb(63 189 0 / 5%);
+
+}
+}
+@media(max-width: 690px){
+  /* .promotionBadge {
+    width: 130%;
+    left: -20px;
+    top: 130%;
+  } */
+   .title{
+    max-width: 480px;
+   }
+}
+@media(max-width: 600px){
+  .promotionBadge {
+  
+    left: -20px;
+    top: 100%;
+  }
+   .title{
+    max-width: 380px;
+   }
+}
+@media(max-width: 460px){
+  .promotionBadge {
+  
+    left: -20px;
+    top: 100%;
+  }
+   .title{
+    max-width: 280px;
+   }
+    .brand {
+    justify-self: center;
+    gap: 0.5rem;
+  }
+
+}
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .button:active {
+    transform: none;
+  }
+}
