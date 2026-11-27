@@ -1,54 +1,53 @@
-'use client' //novo
+import type { Metadata } from "next";
+import Home from "@/components/home/Home";
+import { SITE_URL } from "@/lib/site";
+import { createHomeStructuredData } from "@/lib/structured-data";
 
+const title = "Delorian | Automação de Portões e Segurança Inteligente";
+const description = "Tecnologia, automação e segurança inteligente. Oferecemos soluções completas em portões eletrônicos, controle de acesso e proteção ativa, integrando câmeras com inteligência artificial, refletores e alarmes. Atendimento especializado em Curitiba e região metropolitana.";
+const sharingImage = {
+  url: `${SITE_URL}/imagem-compartilhamento.jpg`,
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Delorian — automação de portões e segurança inteligente, com o mascote institucional e soluções de segurança eletrônica.",
+};
 
-import { BannerSindico } from "@/components/bannerSindico/BannerSindico";
-import { GavionsBlackFridayBanner } from "@/components/gavionsBlackFridayBanner/GavionsBlackFridayBanner";
-import { CardList } from "@/components/cardList/CardList";
-import { ChamaDelorian } from "@/components/chamaDelorian/ChamaDelorian";
-import { CuritibaRegiao } from "@/components/curitibaRegiao/CuritibaRegiao";
-import { Faq } from "@/components/faq/Faq";
-import { FloatingWhatsAppButton } from "@/components/floatingWhatsAppButton/FloatingWhatsAppButton";
-import { Footer } from "@/components/footer/Footer";
-import Header from "@/components/header/Header";
-import { HeroSection } from "@/components/heroSection/HeroSection";
-import { GoogleReviewsSection } from "@/components/googleReviews/GoogleReviewsSection";
-import { InfoSection } from "@/components/infoSection/InfoSection";
-import { MarcasParceiras } from "@/components/marcasParceiras/MarcasParceiras";
-import { PlansDelorian } from "@/components/plans/PlansDelorian";
-import { ServicosDelorian } from "@/components/servicosDelorian/ServicosDelorian";
-import { SobreNos } from "@/components/sobreNos/SobreNos";
-import { ScrollToTopButton } from "@/components/scrollToTopButton/ScrollToTopButton";
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: {
+    canonical: `${SITE_URL}/`,
+  },
+  openGraph: {
+    title,
+    description,
+    url: `${SITE_URL}/`,
+    siteName: "Delorian",
+    type: "website",
+    locale: "pt_BR",
+    images: [sharingImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [{ url: sharingImage.url, alt: sharingImage.alt }],
+  },
+};
 
-import { useState } from "react"; //novo
-import { RecentServices } from "@/components/recentServices/RecentServices";
-
-
-
-export default function Home() {
-
-  const [openIndex, setOpenIndex] = useState<number | null>(null); //novo
-
+export default function HomePage() {
+  const structuredData = createHomeStructuredData({ title, description, image: sharingImage });
 
   return (
-    <div>
-      <Header />
-      <GavionsBlackFridayBanner />
-      <HeroSection />
-      <ServicosDelorian />
-      <BannerSindico setOpenIndex={setOpenIndex}/>
-      <RecentServices />
-      <PlansDelorian />
-      <ChamaDelorian />
-      <CuritibaRegiao />
-      <GoogleReviewsSection />
-      <CardList />
-      <MarcasParceiras />
-      <Faq openIndex={openIndex} setOpenIndex={setOpenIndex}/>
-      <SobreNos />
-      <InfoSection />
-      <Footer />
-      <ScrollToTopButton />
-      <FloatingWhatsAppButton />
-    </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
+      <Home />
+    </>
   );
 }
