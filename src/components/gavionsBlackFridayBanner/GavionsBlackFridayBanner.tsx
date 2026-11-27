@@ -120,7 +120,7 @@ export function GavionsBlackFridayBanner() {
             <ArrowRight aria-hidden="true" />
           </a>
           <a
-            href="https://wa.me/554185276940"
+            href="https://wa.me/554185276940?text=Ol%C3%A1%21%20Tenho%20interesse%20na%20seguran%C3%A7a%20inteligente%20da%20Gavions."
             target="_blank"
             rel="noopener noreferrer"
             className={`${styles.button} ${styles.secondary}`}
