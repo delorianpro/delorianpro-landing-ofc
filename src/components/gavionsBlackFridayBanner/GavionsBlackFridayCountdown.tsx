@@ -23,18 +23,24 @@ export function GavionsBlackFridayCountdown() {
     return () => window.clearInterval(intervalId);
   }, []);
 
-  const [hours, minutes, seconds] = formatCampaignCountdown(remainingSeconds).split(":");
+  const countdown = formatCampaignCountdown(remainingSeconds);
+  const [hours, minutes, seconds] = countdown.time.split(":");
 
   return (
     <div
       className={styles.badgeCountdown}
+      data-countdown-format={countdown.isDays ? "days" : "time"}
       role="timer"
       aria-live="off"
-      aria-label={`A campanha termina em ${Number(hours)} horas, ${Number(minutes)} minutos e ${Number(seconds)} segundos.`}
+      aria-label={countdown.label}
     >
       <span className={styles.countdownHeading} aria-hidden="true">TERMINA EM</span>
       <span className={styles.countdownDigits} aria-hidden="true">
-        <span>{hours}</span><span>:</span><span>{minutes}</span><span>:</span><span>{seconds}</span>
+        {countdown.isDays ? (
+          <span className={styles.countdownDays}>{countdown.time}</span>
+        ) : (
+          <><span>{hours}</span><span>:</span><span>{minutes}</span><span>:</span><span>{seconds}</span></>
+        )}
       </span>
       <span className={styles.countdownLabels} aria-hidden="true">
         <span>HOR</span><span>MIN</span><span>SEG</span>

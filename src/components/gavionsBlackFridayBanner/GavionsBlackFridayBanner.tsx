@@ -79,6 +79,7 @@ export function GavionsBlackFridayBanner() {
             width={3000}
             height={3000}
             sizes="(max-width: 767px) 90vw, (max-width: 1440px) 60vw, 800px"
+            loading="eager"
             className={styles.technician}
           />
         </div>

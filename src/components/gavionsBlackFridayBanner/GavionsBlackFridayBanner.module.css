@@ -97,6 +97,29 @@
   font-weight: 400;
   letter-spacing: 0.08em;
 }
+
+.badgeCountdown[data-countdown-format="time"] .countdownDigits,
+.badgeCountdown[data-countdown-format="time"] .countdownLabels {
+  grid-template-columns: 2fr minmax(0, 0.4fr) 2fr minmax(0, 0.4fr) 2fr;
+  width: 66cqw;
+}
+
+.badgeCountdown[data-countdown-format="time"] .countdownLabels span:nth-child(2) {
+  grid-column: 3;
+}
+
+.badgeCountdown[data-countdown-format="time"] .countdownLabels span:nth-child(3) {
+  grid-column: 5;
+}
+
+.countdownDays {
+  grid-column: 1 / -1;
+}
+
+.badgeCountdown[data-countdown-format="days"] .countdownLabels {
+  display: none;
+}
+
 @media(max-width: 1400px){
 .promotionRibbon {
   width: 290%;

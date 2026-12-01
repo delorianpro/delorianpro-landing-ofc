@@ -10,14 +10,28 @@ export function getCampaignRemainingSeconds(now: number): number {
   );
 }
 
-export function formatCampaignCountdown(remainingSeconds: number): string {
+export function formatCampaignCountdown(remainingSeconds: number) {
+  if (remainingSeconds > 48 * 3600) {
+    const days = Math.ceil(remainingSeconds / 86400);
+
+    return {
+      time: `${String(days).padStart(2, "0")} DIAS`,
+      label: `A campanha termina em ${days} dias.`,
+      isDays: true,
+    };
+  }
+
   const hours = Math.floor(remainingSeconds / 3600);
   const minutes = Math.floor((remainingSeconds % 3600) / 60);
   const seconds = remainingSeconds % 60;
 
-  return [
-    String(hours).padStart(3, "0"),
-    String(minutes).padStart(2, "0"),
-    String(seconds).padStart(2, "0"),
-  ].join(":");
+  return {
+    time: [
+      String(hours).padStart(2, "0"),
+      String(minutes).padStart(2, "0"),
+      String(seconds).padStart(2, "0"),
+    ].join(":"),
+    label: `A campanha termina em ${hours} horas, ${minutes} minutos e ${seconds} segundos.`,
+    isDays: false,
+  };
 }
