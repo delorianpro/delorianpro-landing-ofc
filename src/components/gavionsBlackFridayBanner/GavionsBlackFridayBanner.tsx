@@ -11,25 +11,17 @@ export function GavionsBlackFridayBanner() {
       aria-labelledby="gavions-black-friday-title"
     >
       <div className={styles.promotion}>
-        <div className={styles.promotionBadge}>
-          <Image
-            src="/assets/badge-dourado-black-friday.webp"
-            alt=""
-            width={705}
-            height={1716}
-            sizes="(max-width: 900px) 28px, 112px"
-            className={styles.badgeImage}
-          />
-          <GavionsBlackFridayCountdown />
-        </div>
         <Image
-          src="/assets/black-friday-ribbon-gold-ofc.webp"
+          src="/assets/black-friday-ribbon-badge.png"
           alt=""
-          width={2172}
-          height={724}
-          sizes="(max-width: 900px) 160px, (max-width: 1600px) 20vw, 320px"
+          width={1017}
+          height={1546}
+          sizes="(max-width: 900px) 227px, (max-width: 1100px) 209px, (max-width: 1400px) 274px, 279px"
           className={styles.promotionRibbon}
         />
+        <div className={styles.promotionBadge}>
+          <GavionsBlackFridayCountdown />
+        </div>
       </div>
       <div className={styles.content}>
         <div className={styles.brand}>

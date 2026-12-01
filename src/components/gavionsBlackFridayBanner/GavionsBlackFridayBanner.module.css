@@ -10,11 +10,12 @@
 
 .promotion {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: -5px;
+  right: -10px;
   z-index: 5;
-  width: clamp(7.5rem, 10vw, 10rem);
-  aspect-ratio: 1;
+  /* The badge occupies 46% of the integrated artwork's width. */
+  width: calc(clamp(7.5rem, 10vw, 10rem) * 80 / 46);
+  aspect-ratio: 1017 / 1546;
   pointer-events: none;
 }
 
@@ -27,43 +28,34 @@
 }
 
 .promotionRibbon {
-  z-index: 2;
-  width: 260%;
-  left: -112%;
-  top: 1%;
-  /* Counter the asset's rising diagonal to cross the upper-right corner.
-     Both ends extend beyond the banner, which clips the original artwork. */
-  transform: rotate(41deg);
-  transform-origin: center;
-  filter: contrast(110%) saturate(90%);
+  width: 100%;
+  left: 0;
+  top: 0;
 }
 
 .promotionBadge {
   container-type: inline-size;
   z-index: 1;
-  width: 80%;
-  left: 15px;
-  /* The cord starts behind the middle of the ribbon; both share one scale. */
-  top: 45%;
-}
-
-.badgeImage {
-  width: 100%;
-  height: auto;
+  width: 46%;
+  aspect-ratio: 1;
+  /* Match the circular badge inside the 1017 × 1546 artwork. */
+  left: 49.5%;
+  top: 68%;
 }
 
 .badgeCountdown {
   position: absolute;
-  top: 70%;
+  top: 50%;
   left: 10%;
   width: 80%;
-  height: 18.5%;
+  height: 45%;
+  transform: translateY(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3cqw;
-  color: #ead3a0;
+  color: #00280D;
   font-family: var(--font-roboto), sans-serif;
   line-height: 1;
   text-align: center;
@@ -73,7 +65,7 @@
 .countdownHeading {
   width: auto;
   font-size: 7cqw;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.1em;
   white-space: nowrap;
 }
@@ -84,7 +76,7 @@
   justify-content: center;
   width: auto;
   font-size: 15cqw;
-  font-weight: 700;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
 }
@@ -94,7 +86,7 @@
   grid-template-columns: 3.4fr 2.4fr 2fr;
   width: 66cqw;
   font-size: 6cqw;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.08em;
 }
 
@@ -121,52 +113,20 @@
 }
 
 @media(max-width: 1400px){
-.promotionRibbon {
-  width: 290%;
-  left: -140%;
-  top: 9%;
-  transform: rotate(41deg);
-}
-.promotionBadge {
-  container-type: inline-size;
-  z-index: 1;
-  width: 90%;
-  left: 2px;
-  top: 61%;
+.promotion {
+  width: calc(clamp(7.5rem, 10vw, 10rem) * 90 / 46);
 }
 }
 @media(max-width: 1100px){
-.promotionRibbon {
-  width: 280%;
-  left: -120%;
-  top: 9%;
-  transform: rotate(41deg);
-}
-.promotionBadge {
-  container-type: inline-size;
-  z-index: 1;
-  width: 80%;
-  left: 2px;
-  top: 41%;
+.promotion {
+  width: calc(clamp(7.5rem, 10vw, 10rem) * 80 / 46);
 }
 }
 @media (max-width: 900px) {
   .promotion {
-    width: clamp(3rem, 9vw, 5rem);
-  }
-
-  .promotionRibbon {
-    width: 500%;
-    left: -300%;
-    top: 9%;
-    transform: rotate(41deg);
-  }
-.promotionBadge {
-    container-type: inline-size;
-    z-index: 1;
-    width: 130%;
-    left: -50px;
-    top: 80%;
+    width: calc(clamp(3rem, 9vw, 5rem) * 130 / 46);
+    right: -0.5rem;
+    top: -0.8rem;
   }
 }
 
@@ -539,31 +499,19 @@
 }
 }
 @media(max-width: 690px){
-  /* .promotionBadge {
-    width: 130%;
-    left: -20px;
-    top: 130%;
-  } */
    .title{
     max-width: 480px;
    }
 }
 @media(max-width: 600px){
-  .promotionBadge {
-  
-    left: -20px;
-    top: 100%;
+  .promotion {
+    right: -0.35rem;
   }
    .title{
     max-width: 380px;
    }
 }
 @media(max-width: 460px){
-  .promotionBadge {
-  
-    left: -20px;
-    top: 100%;
-  }
    .title{
     max-width: 280px;
    }
